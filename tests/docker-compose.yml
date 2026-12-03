@@ -1,0 +1,14 @@
+# The image of this project as tests/image-check.sh builds it for this checkout, under the tag
+# that the check gives it, so another checkout that builds the product tag in between cannot
+# change what is checked. The machine queue attributes the containers to the run that
+# started them, and the checkout is the owner.
+x-labels: &labels
+  claude.machine-run: ${PACTA_LOCK_HOLDER_MACHINE:-}
+  wordpress-php-fpm.e2e-owner: ${E2E_OWNER:?run the build through tests/image-check.sh}
+
+services:
+  wordpress-php-fpm:
+    labels: *labels
+    image: ${E2E_IMAGE:?run the build through tests/image-check.sh}
+    build:
+      context: ..

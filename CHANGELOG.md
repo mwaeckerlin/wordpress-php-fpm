@@ -1,5 +1,12 @@
 # Changelog
 
+- 2026-12-03 **1.0.5**
+    - A push cancels the running pipeline of an earlier commit of the same branch; a pipeline started by hand is never cancelled
+    - The image tests build the image under a tag of their own for the checkout, under its lock, and remove it afterwards; their containers carry the owner of the checkout and an absent interpreter counts only with status 127
+    - The image carries the latest release of the plugin «OpenID Connect Generic Client» and loads it when `WORDPRESS_OIDC_CLIENT_ID` is set; `WORDPRESS_OIDC_CLIENT_SECRET_FILE`, `WORDPRESS_OIDC_ISSUER`, `WORDPRESS_OIDC_LOGIN_URL`, `WORDPRESS_OIDC_TOKEN_URL`, `WORDPRESS_OIDC_USERINFO_URL`, `WORDPRESS_OIDC_LOGOUT_URL`, `WORDPRESS_OIDC_JWKS_URL`, `WORDPRESS_OIDC_SCOPE`, `WORDPRESS_OIDC_LOGIN_TYPE`, `WORDPRESS_OIDC_CREATE_USER`, `WORDPRESS_OIDC_LINK_BY_EMAIL`, `WORDPRESS_OIDC_PKCE`, `WORDPRESS_OIDC_ALLOW_INTERNAL_IDP`, `WORDPRESS_OIDC_DISCOVERY_TTL` and `WORDPRESS_OIDC_DISCOVERY_TIMEOUT` configure it and show as fixed on its settings page, the client secret masked. Without the client id the site is unchanged. A JWKS address is required. The discovery document is fetched only by the requests that need it, by one at a time, and an identity provider that does not answer holds up one request a minute. A copy of the plugin that the site has active stays in use. The README describes the settings, the redirect address and the trade-offs
+    - A discovery document with a value that is no string, a plugin file or method that the downloaded release lacks, and an address with an upper-case scheme no longer break the site: the first two leave OpenID Connect off or unscheduled and are named in the container log, the third is accepted; the request for the discovery document follows no redirect
+    - The documentation names the keys and salts and that the database password has no default, and in the example `BIND_ADDRESS` limits the port of nginx to one address of the host; without it the port stays on every address, as before
+
 - 2026-10-23 **1.0.4**
     - The config contract no longer fails at random: the check of `MAX_CHILDREN` piped `php-fpm -tt` into `grep -q`, which failed whenever `grep` stopped reading first and php-fpm died on the closed pipe
 

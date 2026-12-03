@@ -2,6 +2,8 @@ FROM mwaeckerlin/very-base AS wordpress
 WORKDIR /app
 ADD https://wordpress.org/latest.tar.gz /tmp/wordpress.tar.gz
 RUN tar xzf /tmp/wordpress.tar.gz --strip-components=1
+ADD https://downloads.wordpress.org/plugin/daggerhart-openid-connect-generic.latest-stable.zip /tmp/openid-connect-generic.zip
+RUN unzip -q /tmp/openid-connect-generic.zip -d /app
 RUN mkdir wp-secrets
 RUN ${ALLOW_USER} wp-content wp-secrets
 COPY wp-config.php wp-config.php
